@@ -1,0 +1,2 @@
+runs,max_effective_error,max_bare_error,max_riccati_error,max_mass_error,min_face_sonic_margin,increasing_exponent,decreasing_exponent
+16,0.012248629951673307,0.05132502034040287,0.0031571540711035073,1.949395506128937e-16,2.085317081459505,0.6666306300866002,0.6662896470176447

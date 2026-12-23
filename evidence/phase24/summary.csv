@@ -1,0 +1,2 @@
+cases,attracting,repelling,trajectories,min_abs_rate,max_final_error,max_energy_defect,max_final_tolerance_difference
+36,72,36,144,125.52809924436598,1.7310974875783813e-10,2.9043434324194095e-13,4.007383314075241e-11

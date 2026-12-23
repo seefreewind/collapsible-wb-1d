@@ -1,0 +1,4 @@
+stiffness_right,rest_area_right,exterior_right,total,matches,disconnected,unresolved,connected_excludes_fan
+1.0,1.0,0.0,221,221,117,0,117
+1.35,0.9,1.0,221,221,117,0,117
+1.35,0.9,10.0,221,185,117,0,117

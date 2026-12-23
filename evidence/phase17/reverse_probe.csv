@@ -1,0 +1,2 @@
+time,error,left_area,left_flow,right_area,right_flow,root_left_area,root_right_area,root_flow,root_mass_residual,root_head_residual,root_left_speed_ratio,root_right_speed_ratio,default_success,default_status,default_residual
+0.009499994161022774,no admissible downstream sonic throat,0.9675927183427818,-0.40000000000000074,1.0000000000188312,-0.40000000006686454,0.9675927183622165,1.000000000017815,-0.40000000006990344,3.3306690738754696e-16,4.649058915617843e-16,0.12985941906491688,0.11795356493349911,True,1,2.4941920996209745e-10

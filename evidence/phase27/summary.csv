@@ -1,0 +1,2 @@
+runs,fine_runs,stable_targets,max_effective_reflection,min_target_decay_bound,max_fine_discharge_error,max_fine_pipe_error,max_mass_error,min_face_sonic_margin,min_area
+36,12,12,0.6291387041169142,15.845243908460489,0.00037675541760762155,0.023550610542477778,2.1523581528182234e-15,0.9634868415889732,0.4535078249259182

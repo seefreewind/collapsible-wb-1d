@@ -1,0 +1,36 @@
+{
+  "title": "Code and numerical data for Physical-trace entropy control and momentum consistency in well-balanced discontinuous Galerkin methods for collapsible tube flow",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Zha, Yi",
+      "affiliation": "The Second Affiliated Hospital and Yuying Children's Hospital of Wenzhou Medical University"
+    },
+    {
+      "name": "Lin, Da",
+      "affiliation": "The Second Affiliated Hospital and Yuying Children's Hospital of Wenzhou Medical University"
+    },
+    {
+      "name": "Wu, Shuting",
+      "affiliation": "Wenzhou Medical University"
+    },
+    {
+      "name": "Li, Yimeng",
+      "affiliation": "Wenzhou Medical University"
+    },
+    {
+      "name": "Zhang, Yu",
+      "affiliation": "The Second Affiliated Hospital and Yuying Children's Hospital of Wenzhou Medical University",
+      "orcid": "0000-0001-8579-3692"
+    }
+  ],
+  "license": "MIT",
+  "description": "Discontinuous Galerkin solvers, independent contact comparisons, manufactured shock tests and strong-compression reference trajectories for one-dimensional collapsible tubes. Includes benchmark scripts, regression tests, archived numerical tables and a checksum verifier. Software is licensed under MIT. Original numerical data in evidence and results are licensed separately under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+  "keywords": [
+    "discontinuous Galerkin",
+    "well-balanced schemes",
+    "entropy stability",
+    "collapsible tubes",
+    "shock propagation"
+  ]
+}

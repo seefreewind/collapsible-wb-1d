@@ -1,0 +1,2 @@
+cases,strict_cases,min_R,max_R,shock_count,max_entropy_defect,max_port_power_defect,max_fine_discharge_ratio_error,max_fine_area_ratio_error,max_fine_speed_ratio_error
+36,216,0.23861127146101305,2.8745143953060417,52,2.2737367544323206e-13,7.482903185973555e-14,0.0006925637866621592,0.0001949393948583733,0.00013521881163802707

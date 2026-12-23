@@ -1,0 +1,10 @@
+case,q_low,q_high,sonic_ends,head_low,head_high,flow,left_area,right_area,mass_error_scaled,head_error_scaled,max_speed_ratio,status,legacy_status,legacy_error,legacy_q,legacy_path_speed_witness
+head_exclusion,-0.8177909694170044,0.8177909694170044,2,-99993.39812741466,-100006.60187258534,nan,nan,nan,nan,nan,nan,equal_head_excluded,error,no admissible downstream sonic throat,nan,nan
+empty_overlap,4.945746264931775,-4.945746264931775,2,nan,nan,nan,nan,nan,nan,nan,nan,empty_overlap,subcritical,,0.0,2.1615900713360343
+sonic_endpoint,-0.8177909694170044,0.8177909694170044,2,4.440892098500626e-16,-13.20374517068931,nan,nan,nan,nan,nan,nan,endpoint_within_tolerance,error,no admissible downstream sonic throat,nan,nan
+tangent_sonic,nan,nan,0,nan,nan,nan,nan,nan,nan,nan,nan,sonic_branch_within_tolerance,error,no admissible downstream sonic throat,nan,nan
+reverse_replay,-0.9174199757235358,0.6853602343584368,2,3.5970619253065923,-10.06010433713472,-0.40000000006990355,0.9675927183622165,1.000000000017815,6.050789463950597e-17,7.494005416219807e-16,0.12985941906491696,strict_match,error,no admissible downstream sonic throat,nan,nan
+reverse_gauge,-0.9174199757235358,0.6853602343584368,2,3.5970619253065923,-10.06010433713472,-0.40000000006990377,0.9675927183622165,1.000000000017815,0.0,0.0,0.12985941906491696,strict_match,error,no admissible downstream sonic throat,nan,nan
+small_scale,-8.177909694170044e-13,8.177909694170044e-13,2,0.0018725853446555085,-13.201872585344654,-8.177184719071164e-13,1.1579457323378922e-12,2.0412141842955938e-13,0.0,1.0571496552063712e-15,0.9933127675310723,strict_match,subcritical,,-8.261390757451746e-13,0.956517453041443
+small_scale_reference,-0.8177909694170044,0.8177909694170044,2,0.0018725853446555085,-13.201872585344654,-0.8177184719071163,1.1579457323378923,0.2041214184295573,0.0,1.5269939464092023e-15,0.9933127675310748,strict_match,subcritical,,-0.8177184734711725,0.9933127930327063
+near_tangent_cancellation,nan,nan,0,nan,nan,nan,nan,nan,nan,nan,nan,sonic_branch_within_tolerance,choked,,-0.7340998377850616,0.9999999999995545

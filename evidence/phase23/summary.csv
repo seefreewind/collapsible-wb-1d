@@ -1,0 +1,2 @@
+cases,monotone_matches,counterexample_matches,receiving_shocks,max_entropy_defect,max_power_defect,max_deficit_error
+36,1080,108,272,4.549693954913892e-13,8.215650382226158e-14,0.0006925638689856406

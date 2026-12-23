@@ -1,0 +1,10 @@
+case,candidates,existing_candidates,existing_patterns,left_components,right_components,uncertain_pairs,q_low,q_high,sonic_ends,head_low,head_high,flow,left_area,right_area,mass_error_scaled,head_error_scaled,max_speed_ratio,status,left_family_edge,right_family_edge,leaves_connected_branch
+head_exclusion,0,1,upstream-sonic,1,1,1,,,,,,,,,,,,,,,
+empty_overlap,1,1,subcritical,2,2,0,-0.5082303566430427,0.5082303566430427,4,44.32264892565364,-44.32264892565364,0.0,0.1882810207447551,0.1882810207447551,6.580761549513487e-16,0.0,2.0728099692757182e-16,strict_match,-4.284900366484018,4.284900366484018,True
+sonic_endpoint,0,0,,1,1,1,,,,,,,,,,,,,,,
+tangent_sonic,0,0,,0,0,1,,,,,,,,,,,,,,,
+reverse_replay,0,0,,1,1,0,,,,,,,,,,,,,,,
+reverse_gauge,0,0,,1,1,0,,,,,,,,,,,,,,,
+small_scale,0,0,,1,1,1,,,,,,,,,,,,,,,
+small_scale_reference,0,0,,1,1,1,,,,,,,,,,,,,,,
+near_tangent_cancellation,0,0,,0,0,1,,,,,,,,,,,,,,,

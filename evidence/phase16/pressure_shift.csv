@@ -1,0 +1,2 @@
+mode,steps,nominal_dt,final_time,exterior,classical_exterior,max_defect,summed_signed_defect,min_signed_defect,max_signed_defect,max_classical_defect,max_alpha_minus_one,alpha_min,alpha_max,min_area,min_loss,max_semidiscrete_defect,max_state_error,exact_exterior,exterior_error,classical_exterior_error
+RRK3,80,0.0015,0.12,0.07212339224829728,0.07212339227799704,0.0,0.0,0.0,0.0,2.0380416104748278e-12,0.0,1.0,1.0,0.97,0.0,1.232595164407831e-32,0.0,0.0721233922482973,1.3877787807814457e-17,2.9699742665201256e-11

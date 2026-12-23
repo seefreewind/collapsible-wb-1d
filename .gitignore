@@ -1,0 +1,13 @@
+._*
+.DS_Store
+__pycache__/
+*.pyc
+*.so
+*.dylib
+.pytest_cache/
+.mpl/
+/results/phase74/
+/results/phase83/
+/results/phase84/
+/results/phase82/*
+!/results/phase82/matched.csv

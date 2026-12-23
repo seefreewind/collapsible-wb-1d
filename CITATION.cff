@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite the archived release when using this software or its original data."
+type: software
+title: "Code and numerical data for Physical-trace entropy control and momentum consistency in well-balanced discontinuous Galerkin methods for collapsible tube flow"
+version: 1.0.0
+repository-code: "https://github.com/seefreewind/collapsible-wb-1d"
+license: MIT
+authors:
+  - family-names: "Zha"
+    given-names: "Yi"
+    affiliation: "The Second Affiliated Hospital and Yuying Children's Hospital of Wenzhou Medical University"
+  - family-names: "Lin"
+    given-names: "Da"
+    affiliation: "The Second Affiliated Hospital and Yuying Children's Hospital of Wenzhou Medical University"
+  - family-names: "Wu"
+    given-names: "Shuting"
+    affiliation: "Wenzhou Medical University"
+  - family-names: "Li"
+    given-names: "Yimeng"
+    affiliation: "Wenzhou Medical University"
+  - family-names: "Zhang"
+    given-names: "Yu"
+    affiliation: "The Second Affiliated Hospital and Yuying Children's Hospital of Wenzhou Medical University"
+    orcid: "https://orcid.org/0000-0001-8579-3692"
