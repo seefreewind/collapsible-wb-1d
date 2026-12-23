@@ -60,13 +60,16 @@ inline Traces reconstructedGhr(Pair L,Pair R,Material m,Material n,double& loss)
  bool lref=m.e>n.e||(m.e==n.e&&(m.k>n.k||(m.k==n.k&&m.r>=n.r)));
  Material ref=lref?m:n;
  auto project=[&](Pair x,Material M){
-    Data a=eval(x,M);return Pair{reconstruct(a.h,x.q,ref,abs(a.u)>a.c,true),x.q};
+    M.e-=ref.e;
+    Data a=eval(x,M);
+    return Pair{reconstruct(a.h,x.q,{ref.k,ref.r,0.},abs(a.u)>a.c,true),x.q};
  };
  Pair a=lref?L:project(L,m),b=lref?project(R,n):R;
  if(!(a.a>0 && b.a>0)){
    loss=NAN;
    return {{NAN,NAN},{NAN,NAN},0};
  }
+ ref.e=0.; // A common datum cancels before the entropy-variable difference.
  Pair F=ecflux(a,b,eval(a,ref),eval(b,ref),ref,&loss);
  return {F-physical(a,ref),physical(b,ref)-F,0};
 }
@@ -84,8 +87,10 @@ inline double physicalProduction(Pair L,Data left,Data right,Traces trace){
 }
 
 inline MaterialFace ghr(Pair L,Pair R,Material m,Material n){
- const Data left=eval(L,m),right=eval(R,n);
- const double dq=R.q-L.q,dh=right.h-left.h;
+ Data left=eval(L,{m.k,m.r,0.}),right=eval(R,{n.k,n.r,0.});
+ const double dq=R.q-L.q,dh=(right.h-left.h)+(n.e-m.e);
+ // physicalProduction uses only a head difference and the two velocities.
+ left.h=0.; right.h=dh;
  const double scale=sqrt(L.a*R.a/(.5*(left.c*left.c+right.c*right.c)));
  const double pathLoss=.5*(scale*dh*dh+dq*dq/scale);
  const auto production=[&](Traces trace){return physicalProduction(L,left,right,trace);};

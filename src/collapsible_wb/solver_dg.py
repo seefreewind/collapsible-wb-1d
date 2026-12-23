@@ -66,7 +66,9 @@ class DG:
 
         L, R = pair(U)
         (k, b), (r, s), (e, f) = map(pair, fields)
-        jump = (k != b) | (r != s) | (abs(e - f) > 2e-14 * (1 + abs(e) + abs(f)))
+        # A nonzero pressure jump contributes -[pe]*F_A to physical production.
+        # Classify the stored traces before any head or tolerance calculation.
+        jump = (k != b) | (r != s) | (e != f)
         left = np.empty_like(L)
         right = np.empty_like(R)
         diss = 0.0

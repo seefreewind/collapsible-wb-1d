@@ -1,14 +1,17 @@
 // Phase 63 projection and physical entropy check. The eye has drag but
 // no prescribed discrete steady reference. Drag remains in both candidates.
 inline Traces sonic65(Pair L, Pair R, Material m, Material n){
- Data l=eval(L,m),r=eval(R,n);
+ Data l=eval(L,{m.k,m.r,0.}),r=eval(R,{n.k,n.r,0.});
+ const double deltaH=(r.h-l.h)+(n.e-m.e);
  bool left=m.e>n.e||(m.e==n.e&&(m.k>n.k||(m.k==n.k&&m.r>=n.r)));
  Material ref=left?m:n;
+ ref.e=0.;
  Pair a=L,b=R;
  bool jump=m.e!=n.e||m.k!=n.k||m.r!=n.r,clip=false;
  if(jump){
    Pair &x=left?b:a;
    Data source=left?r:l;
+   source.h+=left?n.e-m.e:m.e-n.e;
    bool sup=abs(source.u)>source.c;
    // Transfer strain to the common material as an initial guess only.
    // Preserve discharge, branch, residual test and bracketed fallback.
@@ -31,6 +34,7 @@ inline Traces sonic65(Pair L, Pair R, Material m, Material n){
  Data u=eval(a,ref),v=eval(b,ref);
  Pair df{b.q-a.q,v.f-u.f},vis=max(u.s,v.s)*(b-a);
  Traces t{.5*(df-vis),.5*(df+vis),0};
+ l.h=0.;r.h=deltaH;
  if(!jump||(!clip&&physicalProduction(L,l,r,t)>=0))return t;
  double z=sqrt(L.a*R.a/(.5*(l.c*l.c+r.c*r.c))),dh=r.h-l.h,dq=R.q-L.q;
  bool forward=l.u>l.c && r.u>r.c, reverse=l.u<-l.c && r.u<-r.c;

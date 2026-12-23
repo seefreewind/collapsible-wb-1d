@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the archived release when using this software or its original data."
 type: software
 title: "Code and numerical data for Physical-trace entropy control and momentum consistency in well-balanced discontinuous Galerkin methods for collapsible tube flow"
-version: 1.0.0
+version: 1.0.1
 repository-code: "https://github.com/seefreewind/collapsible-wb-1d"
 license: MIT
 authors:

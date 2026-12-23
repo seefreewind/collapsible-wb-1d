@@ -33,9 +33,7 @@ class AdaptiveDG(MomentumDG):
         e = self.fields(t)[2]
         left = e[:, -1]
         right = np.roll(e[:, 0], -1)
-        mask = self.matched & (
-            abs(left - right) <= 64 * np.finfo(float).eps * (1 + abs(left) + abs(right))
-        )
+        mask = self.matched & (left == right)
         mean = a @ (self.m.w / 2)
         prev = np.where(np.roll(mask, 1), np.roll(mean, 1), mean)
         nxt = np.where(mask, np.roll(mean, -1), mean)

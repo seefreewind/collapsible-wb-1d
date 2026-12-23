@@ -3,7 +3,7 @@
 import numpy as np
 
 from .es_flux import variables
-from .material_flux import entropy_checked_ghr, path_penalty, physical_production
+from .material_flux import path_penalty, physical_production
 from .physics import c2, flux, head, invert
 from .solver_dg import DG
 from .subcell_blend import BlendDG
@@ -33,7 +33,8 @@ def sonic_faces(left, right, ml, mr, *, return_mask=False):
     if jump.any():
         # Safeguarded Newton on log area, with the production branch inverse
         # for faces close to a sonic fold or outside the Newton basin.
-        target = head(area, q, *src)
+        target = head(area, q, *src[:2], src[2] - common[2])
+        common = (*common[:2], np.zeros_like(target))
         sup = (q / area) ** 2 > c2(area, *src[:2])
         for _ in range(5):
             gap = target - head(projected, q, *common)
@@ -136,20 +137,6 @@ class SonicPathDG(BlendDG):
 
     def faces(self, u, fields):
         dl, dr, diss = DG.faces(self, u, fields)
-        # A small nonzero pressure jump still contributes entropy work.
-        # The inherited high operator treats roundoff-sized jumps as zero.
-        end = dl.shape[1]
-        e = fields[2]
-        el, er = e[:end, -1], np.roll(e[:, 0], -1)[:end]
-        near = (el != er) & (abs(el - er) <= 2e-14 * (1 + abs(el) + abs(er)))
-        if near.any():
-            i = np.flatnonzero(near)
-            j = (i + 1) % self.m.n
-            ml = tuple(x[i, -1] for x in fields)
-            mr = tuple(x[j, 0] for x in fields)
-            dl[:, i], dr[:, i], _, _ = entropy_checked_ghr(
-                u[:, i, -1], u[:, j, 0], ml, mr
-            )
         changed = self.shock_cells is not None and self.shock_cells.any()
         if changed:
             idx = np.flatnonzero(
@@ -159,7 +146,6 @@ class SonicPathDG(BlendDG):
             ml = tuple(x[idx, -1] for x in fields)
             mr = tuple(x[j, 0] for x in fields)
             dl[:, idx], dr[:, idx] = sonic_faces(u[:, idx, -1], u[:, j, 0], ml, mr)
-        if changed or near.any():
             left, right = (
                 u[:, : dl.shape[1], -1],
                 np.roll(u[:, :, 0], -1, axis=1)[:, : dl.shape[1]],

@@ -38,3 +38,30 @@ summary, stats = compute(read)
 for row, target in zip(summary[:2], [57, 43], strict=True):
     assert row["vs_split"] == target
     print(row["metric"], "improvements vs split", target, "/ 60")
+
+for version, expected in [('1.0.0', (1007, 644)), ('1.0.1', (0, 0))]:
+    scan = read(92, 'v' + version)
+    assert len(scan) == 6
+    def total(field):
+        return sum(int(r[field]) for r in scan)
+    assert (total('stored'), total('rounded_away')) == (3444, 1680)
+    assert (total('mismatch'), total('negative_beyond_roundoff')) == expected
+    print(f"v{version} pressure scan: {expected[0]} mismatches, {expected[1]} negative beyond roundoff")
+
+# Detect a mixed-version timing table even if its checksum was regenerated.
+from summary82 import summarize, common_bins
+
+matched = read(82, 'matched')
+assert (root/'evidence/phase82/matched.csv').read_bytes() == (root/'results/phase82/matched.csv').read_bytes()
+work = read(82, 'work')
+timing, selected = summarize(work, matched)
+bins = common_bins(read(82, 'bins'), read(82, 'selected'), work)
+for name, rows in [('summary', timing), ('selected', selected), ('common', bins)]:
+    archived = read(82, name)
+    for a, b in zip(archived, rows, strict=True):
+        assert a.keys() == b.keys()
+        for key, v in b.items():
+            if a[key] != str(v):
+                from math import isclose
+                assert isclose(float(a[key]), float(v), rel_tol=1e-13, abs_tol=1e-15), (name, key)
+print(f"{len(matched)} matched-storage rows and {len(work)} work rows checked")

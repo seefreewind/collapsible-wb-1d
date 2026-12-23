@@ -25,12 +25,13 @@
     }
   ],
   "license": "MIT",
-  "description": "Discontinuous Galerkin solvers, independent contact comparisons, manufactured shock tests and strong-compression reference trajectories for one-dimensional collapsible tubes. Includes benchmark scripts, regression tests, archived numerical tables and a checksum verifier. Software is licensed under MIT. Original numerical data in evidence and results are licensed separately under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+  "description": "Discontinuous Galerkin solvers, independent contact comparisons, manufactured shock tests and strong-compression reference trajectories for one-dimensional collapsible tubes. Includes benchmark scripts, regression tests, archived numerical tables and a checksum verifier. Software is licensed under MIT. Original numerical data in evidence and results are licensed separately under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Version v1.0.1 corrects external-pressure matching at DG interfaces, evaluates head jumps relative to a local pressure datum and adds pressure-shift regressions. Recomputed benchmark groups are identified in the README. Historical controls are retained for comparison.",
   "keywords": [
     "discontinuous Galerkin",
     "well-balanced schemes",
     "entropy stability",
     "collapsible tubes",
     "shock propagation"
-  ]
+  ],
+  "version": "v1.0.1"
 }

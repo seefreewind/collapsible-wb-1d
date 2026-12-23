@@ -6,6 +6,12 @@ from .es_flux import ec, roe
 from .physics import c2, flux, head, invert
 
 
+def head_jump(left, right, ml, mr):
+    """Right minus left. Cancel the pressure datum before adding kinetic terms."""
+    intrinsic = head(*right, *mr[:2], 0.) - head(*left, *ml[:2], 0.)
+    return intrinsic + (mr[2] - ml[2])
+
+
 def path_penalty(left, right, material_left, material_right):
     """Head/discharge path, with one-sided fluctuations in supercritical flow."""
     a, q = left
@@ -13,7 +19,7 @@ def path_penalty(left, right, material_left, material_right):
     ul, ur = q / a, j / b
     cl2, cr2 = c2(a, *material_left[:2]), c2(b, *material_right[:2])
     dq = j - q
-    dh = head(*right, *material_right) - head(*left, *material_left)
+    dh = head_jump(left, right, material_left, material_right)
     scale = np.sqrt(a * b / (0.5 * (cl2 + cr2)))
     loss = 0.5 * (scale * dh**2 + dq**2 / scale)
 
@@ -42,7 +48,7 @@ def physical_production(left, right, material_left, material_right, dl, dr):
     ul, ur = q / left[0], j / right[0]
     mass = q + dl[0]
     return (
-        (head(*left, *material_left) - head(*right, *material_right)) * mass
+        -head_jump(left, right, material_left, material_right) * mass
         + ul * (dl[1] - ul * dl[0])
         + ur * (dr[1] - ur * dr[0])
     )
@@ -60,7 +66,9 @@ def reconstructed(left, right, material_left, material_right):
     sup = (flow / area)**2 > c2(area, *source[:2])
 
     def project(a, q, src, ref, branch):
-        return invert(head(a, q, *src), q, *ref, branch, clip=True)
+        # The inversion uses the reference side as the local pressure datum.
+        target = head(a, q, *src[:2], src[2] - ref[2])
+        return invert(target, q, *ref[:2], 0., branch, clip=True)
 
     try:
         projected = project(area, flow, source, m, sup)

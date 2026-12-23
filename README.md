@@ -4,6 +4,16 @@ Research software and numerical data for *Physical-trace entropy control and mom
 
 Yi Zha, Da Lin, Shuting Wu, Yimeng Li and Yu Zhang
 
+## Version 1.0.1 — Phase 92
+
+At a DG face, the two stored exterior pressures must agree exactly for the matched-wall shortcut. A nonzero jump contributes to physical entropy production even when both flow states coincide. The material flux now uses the specified path or entropy-checked reconstruction with a local pressure datum. The adaptive sensor follows the same matching rule. The C++ material flux already classified pressure jumps exactly and now uses the local datum too.
+
+Run `PYTHONPATH=src python3 scripts/pressure_scan92.py` from the repository root. The output corresponds to `evidence/phase92/v1.0.1.csv`. The companion v1.0.0 table uses the same script with the [original release](https://doi.org/10.5281/zenodo.25554904). Of 5,124 state and pressure combinations, 1,680 rounded to equal pressures on input. Among the remaining 3,444 cases, the number of faces whose fluctuations changed under subtraction of the stored common datum fell from 1,007 to zero. Negative production beyond the roundoff threshold fell from 644 cases to zero. This equal-state check concerns local fluctuations. It provides no general fully discrete entropy guarantee.
+
+The archive refreshes evidence groups 74, 82, 83 and 84 and the matched-storage input in results/phase82. Other groups retain historical evidence and reference inputs. Use v1.0.0 for exact reproduction of its tables. The new arithmetic can change individual trajectories. For example, the checked mean discharge error increased from 0.000435517 to 0.000447798 in external case 13 at 16 elements. The aggregate win counts below are unchanged. CPU-limited comparisons depend on the machine and workload.
+
+With a 0.5 CPU-second ceiling per solve, 45 of 46 cases qualified in this run. The full path improved the mean discharge error relative to FV in 41 of those 45 cases. The original release reported 41 of 46. Eligibility depends on measured runtimes.
+
 ## Quick verification
 
 Use a clean checkout on a Unix-like system with Python 3.11 or later. The release checks used Python 3.14.8, NumPy 2.5.5, SciPy 1.18.1 and pytest 9.2.0. In your chosen Python environment, run from the repository root
@@ -12,7 +22,7 @@ Use a clean checkout on a Unix-like system with Python 3.11 or later. The releas
     python3 scripts/verify.py
     python3 -m pytest -q tests
 
-The verifier checks SHA256SUMS.txt before recomputing comparisons from individual rows. Run it before generating new results. The 19 tests exercise the selected contact, local identity and regularized-volume implementations.
+The verifier checks SHA256SUMS.txt before recomputing comparisons from individual rows. Run it before generating new results. The 26 tests include pressure-shift and C++17 regressions. A C++17 compiler named c++ is required.
 
 ## Interpreting the data
 
